@@ -1,0 +1,318 @@
+/**
+ * Tokyo Night Storm Adaptive - PrismJS theme
+ * Automatically switches between light and dark based on system preference
+ * Based on VS Code Tokyo Night Storm theme
+ * Converted from Chroma syntax highlighting
+ * 
+ * Author: Mike Mackintosh
+ * GitHub: https://github.com/mikemackintosh/prism-tokyo-nights
+ * License: MIT
+ */
+
+/* CSS Custom Properties for theming */
+:root {
+    /* Light theme colors */
+    --prism-bg: #f7f8fc;
+    --prism-text: #4ba7ba;
+    --prism-selection: #e1e6f0;
+    --prism-comment: #9598a8;
+    --prism-punctuation: #c65869;
+    --prism-constant: #ce7d51;
+    --prism-number: #ce7d51;
+    --prism-string: #7ea656;
+    --prism-operator: #6eb3cf;
+    --prism-keyword: #7f65af;
+    --prism-function: #6383c7;
+    --prism-variable: #4ba7ba;
+    --prism-line-border: #e1e6f0;
+    --prism-line-number: #9598a8;
+}
+
+/* Dark theme colors */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --prism-bg: #1a1b26;
+        --prism-text: #5dcee6;
+        --prism-selection: #283457;
+        --prism-comment: #565f89;
+        --prism-punctuation: #f76d82;
+        --prism-constant: #ff9e64;
+        --prism-number: #ff9e64;
+        --prism-string: #9ece6a;
+        --prism-operator: #89ddff;
+        --prism-keyword: #9d7cd8;
+        --prism-function: #7aa2f7;
+        --prism-variable: #5dcee6;
+        --prism-line-border: #283457;
+        --prism-line-number: #565f89;
+    }
+}
+
+/* Force dark theme */
+.theme-dark {
+    --prism-bg: #1a1b26;
+    --prism-text: #5dcee6;
+    --prism-selection: #283457;
+    --prism-comment: #565f89;
+    --prism-punctuation: #f76d82;
+    --prism-constant: #ff9e64;
+    --prism-number: #ff9e64;
+    --prism-string: #9ece6a;
+    --prism-operator: #89ddff;
+    --prism-keyword: #9d7cd8;
+    --prism-function: #7aa2f7;
+    --prism-variable: #5dcee6;
+    --prism-line-border: #283457;
+    --prism-line-number: #565f89;
+}
+
+/* Force light theme */
+.theme-light {
+    --prism-bg: #f7f8fc;
+    --prism-text: #4ba7ba;
+    --prism-selection: #e1e6f0;
+    --prism-comment: #9598a8;
+    --prism-punctuation: #c65869;
+    --prism-constant: #ce7d51;
+    --prism-number: #ce7d51;
+    --prism-string: #7ea656;
+    --prism-operator: #6eb3cf;
+    --prism-keyword: #7f65af;
+    --prism-function: #6383c7;
+    --prism-variable: #4ba7ba;
+    --prism-line-border: #e1e6f0;
+    --prism-line-number: #9598a8;
+}
+
+/* Base styling */
+code[class*="language-"],
+pre[class*="language-"] {
+    color: var(--prism-text);
+    background: none;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    font-size: 1em;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    line-height: 1.5;
+    tab-size: 4;
+    hyphens: none;
+}
+
+pre[class*="language-"] {
+    padding: 1em;
+    margin: 0.5em 0;
+    overflow: auto;
+    background: var(--prism-bg);
+    border-radius: 0.5em;
+    border: 1px solid var(--prism-line-border);
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+    background: var(--prism-bg);
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+    padding: 0.1em 0.3em;
+    border-radius: 0.3em;
+    white-space: normal;
+    border: 1px solid var(--prism-line-border);
+}
+
+/* Selection */
+pre[class*="language-"]::-moz-selection,
+pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection,
+code[class*="language-"] ::-moz-selection {
+    text-shadow: none;
+    background: var(--prism-selection);
+}
+
+pre[class*="language-"]::selection,
+pre[class*="language-"] ::selection,
+code[class*="language-"]::selection,
+code[class*="language-"] ::selection {
+    text-shadow: none;
+    background: var(--prism-selection);
+}
+
+/* Tokens */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+    color: var(--prism-comment);
+    font-style: italic;
+}
+
+.token.punctuation {
+    color: var(--prism-punctuation);
+}
+
+.token.namespace {
+    opacity: 0.7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.constant,
+.token.symbol,
+.token.deleted {
+    color: var(--prism-constant);
+}
+
+.token.number {
+    color: var(--prism-number);
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+    color: var(--prism-string);
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+    color: var(--prism-operator);
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+    color: var(--prism-keyword);
+    font-style: italic;
+}
+
+.token.function,
+.token.class-name {
+    color: var(--prism-function);
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+    color: var(--prism-variable);
+}
+
+.token.important,
+.token.bold {
+    font-weight: bold;
+}
+
+.token.italic {
+    font-style: italic;
+}
+
+.token.entity {
+    cursor: help;
+}
+
+/* Language-specific */
+.language-css > code,
+.language-sass > code,
+.language-scss > code {
+    color: var(--prism-function);
+}
+
+[class*="language-"] .namespace {
+    opacity: 0.7;
+}
+
+/* Additional token types for better coverage */
+.token.parameter {
+    color: var(--prism-variable);
+}
+
+.token.annotation,
+.token.decorator {
+    color: var(--prism-operator);
+}
+
+.token.macro {
+    color: var(--prism-keyword);
+}
+
+.token.escape {
+    color: var(--prism-constant);
+}
+
+.token.interpolation {
+    color: var(--prism-keyword);
+}
+
+.token.type-annotation {
+    color: var(--prism-function);
+}
+
+
+/* Line numbers */
+pre[class*="language-"].line-numbers {
+    position: relative;
+    padding-left: 3.8em;
+    counter-reset: linenumber;
+}
+
+pre[class*="language-"].line-numbers > code {
+    position: relative;
+    white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    font-size: 100%;
+    left: -3.8em;
+    width: 3em;
+    letter-spacing: -1px;
+    border-right: 1px solid var(--prism-line-border);
+    user-select: none;
+}
+
+.line-numbers-rows > span {
+    display: block;
+    counter-increment: linenumber;
+}
+
+.line-numbers-rows > span:before {
+    content: counter(linenumber);
+    color: var(--prism-line-number);
+    display: block;
+    padding-right: 0.8em;
+    text-align: right;
+}
+
+/* Copy to clipboard button styling */
+.copy-to-clipboard-button {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    background: var(--prism-selection);
+    color: var(--prism-text);
+    border: 1px solid var(--prism-line-border);
+    border-radius: 0.25em;
+    padding: 0.25em 0.5em;
+    font-size: 0.75em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+pre[class*="language-"]:hover .copy-to-clipboard-button {
+    opacity: 1;
+}
+
+.copy-to-clipboard-button:hover {
+    background: var(--prism-line-border);
+}
